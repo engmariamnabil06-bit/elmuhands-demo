@@ -121,7 +121,7 @@ def head(title, desc, extra=''):
 <meta name="theme-color" content="#0E151D">
 <link rel="icon" href="assets/img/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/mark-180.png">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/style.css?v=3">
 {extra}</head>
 <body>
 <div class="ribbon" aria-hidden="true"></div>
