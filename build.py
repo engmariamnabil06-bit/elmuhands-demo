@@ -201,10 +201,10 @@ MOTIFS_SVG = '''<div class="motifs{v}" aria-hidden="true">
 <svg viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid slice">
   <defs>
     <marker id="mfArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0 0 L10 5 L0 10 z" fill="#142430" fill-opacity=".30"/>
+      <path d="M0 0 L10 5 L0 10 z" fill="#142A28" fill-opacity=".30"/>
     </marker>
   </defs>
-  <g class="m-formulas" font-family="IBM Plex Mono, monospace" fill="#142430" fill-opacity=".085" font-size="22" direction="ltr">
+  <g class="m-formulas" font-family="IBM Plex Mono, monospace" fill="#142A28" fill-opacity=".085" font-size="22" direction="ltr">
     <text x="150" y="128">F = m a</text>
     <text x="880" y="352">&#955; = v / f</text>
     <text x="470" y="712">E = &#189; m v&#178;</text>
@@ -215,65 +215,65 @@ MOTIFS_SVG = '''<div class="motifs{v}" aria-hidden="true">
   </g>
 
   <g transform="translate(985,70)">
-    <g class="m-pend" fill="none" stroke="#1D4E7C" stroke-opacity=".30" stroke-width="1.6" stroke-linecap="round">
+    <g class="m-pend" fill="none" stroke="#0E5B54" stroke-opacity=".30" stroke-width="1.6" stroke-linecap="round">
       <path d="M-56 128 A 64 64 0 0 1 56 128" stroke-dasharray="4 7" stroke-opacity=".22"/>
       <line x1="0" y1="0" x2="0" y2="152"/>
-      <circle cx="0" cy="152" r="12" fill="#1D4E7C" fill-opacity=".20"/>
-      <circle cx="0" cy="0" r="3.5" fill="#142430" fill-opacity=".25" stroke="none"/>
+      <circle cx="0" cy="152" r="12" fill="#0E5B54" fill-opacity=".20"/>
+      <circle cx="0" cy="0" r="3.5" fill="#142A28" fill-opacity=".25" stroke="none"/>
     </g>
   </g>
 
   <g transform="translate(196,238)">
-    <g fill="none" stroke="#1D4E7C" stroke-opacity=".20" stroke-width="1.4">
+    <g fill="none" stroke="#0E5B54" stroke-opacity=".20" stroke-width="1.4">
       <ellipse rx="78" ry="27"/>
       <g transform="rotate(60)"><ellipse rx="78" ry="27"/></g>
       <g transform="rotate(120)"><ellipse rx="78" ry="27"/></g>
     </g>
-    <circle r="7" fill="#1D4E7C" fill-opacity=".28"/>
-    <g class="m-e1"><circle cx="78" cy="0" r="4.6" fill="#1D4E7C" fill-opacity=".45"/></g>
-    <g transform="rotate(60)"><g class="m-e2"><circle cx="78" cy="0" r="4.6" fill="#1D4E7C" fill-opacity=".45"/></g></g>
-    <g transform="rotate(120)"><g class="m-e3"><circle cx="78" cy="0" r="4.6" fill="#1D4E7C" fill-opacity=".45"/></g></g>
+    <circle r="7" fill="#0E5B54" fill-opacity=".28"/>
+    <g class="m-e1"><circle cx="78" cy="0" r="4.6" fill="#0E5B54" fill-opacity=".45"/></g>
+    <g transform="rotate(60)"><g class="m-e2"><circle cx="78" cy="0" r="4.6" fill="#0E5B54" fill-opacity=".45"/></g></g>
+    <g transform="rotate(120)"><g class="m-e3"><circle cx="78" cy="0" r="4.6" fill="#0E5B54" fill-opacity=".45"/></g></g>
   </g>
 
-  <g class="m-lens" transform="translate(660,150)" fill="none" stroke="#142430" stroke-opacity=".22" stroke-width="1.4">
+  <g class="m-lens" transform="translate(660,150)" fill="none" stroke="#142A28" stroke-opacity=".22" stroke-width="1.4">
     <line x1="-118" y1="0" x2="150" y2="0"/>
     <ellipse rx="9" ry="62" stroke-opacity=".30"/>
     <line x1="-96" y1="-42" x2="0" y2="-42"/>
     <line x1="0" y1="-42" x2="118" y2="0"/>
     <line x1="-96" y1="-42" x2="118" y2="46"/>
     <line x1="118" y1="0" x2="118" y2="46" stroke-dasharray="3 5" stroke-opacity=".16"/>
-    <circle cx="118" cy="0" r="3.5" fill="#142430" fill-opacity=".30" stroke="none"/>
-    <circle cx="-118" cy="0" r="3.5" fill="#142430" fill-opacity=".22" stroke="none"/>
+    <circle cx="118" cy="0" r="3.5" fill="#142A28" fill-opacity=".30" stroke="none"/>
+    <circle cx="-118" cy="0" r="3.5" fill="#142A28" fill-opacity=".22" stroke="none"/>
   </g>
 
-  <g transform="translate(190,516)" fill="none" stroke="#142430" stroke-opacity=".26" stroke-width="1.6">
+  <g transform="translate(190,516)" fill="none" stroke="#142A28" stroke-opacity=".26" stroke-width="1.6">
     <g class="m-fbd">
-      <rect x="-26" y="-26" width="52" height="52" rx="4" fill="#142430" fill-opacity=".05"/>
+      <rect x="-26" y="-26" width="52" height="52" rx="4" fill="#142A28" fill-opacity=".05"/>
       <line x1="0" y1="-26" x2="0" y2="-84" marker-end="url(#mfArrow)"/>
       <line x1="0" y1="26" x2="0" y2="84" marker-end="url(#mfArrow)"/>
       <line x1="26" y1="0" x2="84" y2="0" marker-end="url(#mfArrow)"/>
     </g>
   </g>
-  <g class="m-fbd-lab" transform="translate(190,516)" font-family="IBM Plex Mono, monospace" font-size="15" fill="#142430" fill-opacity=".26" direction="ltr">
+  <g class="m-fbd-lab" transform="translate(190,516)" font-family="IBM Plex Mono, monospace" font-size="15" fill="#142A28" fill-opacity=".26" direction="ltr">
     <text x="-6" y="-98" text-anchor="middle">N</text>
     <text x="-6" y="108" text-anchor="middle">mg</text>
     <text x="96" y="-6">F</text>
   </g>
 
-  <g transform="translate(96,626)" fill="none" stroke="#1D4E7C" stroke-opacity=".26" stroke-width="1.6">
+  <g transform="translate(96,626)" fill="none" stroke="#0E5B54" stroke-opacity=".26" stroke-width="1.6">
     <g class="m-wave">
       <path d="M0 0 q 42 -34 84 0 t 84 0 t 84 0 t 84 0 t 84 0 t 84 0"/>
     </g>
   </g>
 
-  <g class="m-circuit" transform="translate(846,566)" fill="none" stroke="#142430" stroke-opacity=".22" stroke-width="1.5">
+  <g class="m-circuit" transform="translate(846,566)" fill="none" stroke="#142A28" stroke-opacity=".22" stroke-width="1.5">
     <path d="M0 0 H172 V86 H0 Z"/>
     <line x1="-9" y1="0" x2="9" y2="0" stroke-opacity=".34"/>
     <line x1="0" y1="-9" x2="0" y2="9" stroke-opacity=".34"/>
     <path d="M60 0 l9 -10 l18 20 l18 -20 l18 20 l18 -20 l9 10"/>
     <circle cx="172" cy="43" r="12"/>
     <path d="M166 43 h12 M172 37 v12" stroke-opacity=".3"/>
-    <path class="m-flow" d="M0 0 H172 V86 H0 Z" stroke="#1D4E7C" stroke-opacity=".40" stroke-width="2"/>
+    <path class="m-flow" d="M0 0 H172 V86 H0 Z" stroke="#0E5B54" stroke-opacity=".40" stroke-width="2"/>
   </g>
 </svg></div>'''
 
@@ -285,21 +285,21 @@ MOTIFS_LITE = motifs('lite')
 LAB_SVG = '''<svg class="labplot" viewBox="0 0 560 344" role="img" aria-label="منحنى السرعة مع الزمن لجسم يتحرك بعجلة ثابتة: الخط مستقيم والمساحة تحته هي المسافة المقطوعة">
   <defs>
     <marker id="axHead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0 0 L10 5 L0 10 z" fill="rgba(214,231,245,.45)"/>
+      <path d="M0 0 L10 5 L0 10 z" fill="rgba(211,232,226,.45)"/>
     </marker>
     <linearGradient id="areaFill" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#5AC7BD" stop-opacity=".38"/>
-      <stop offset="1" stop-color="#2A6E9E" stop-opacity=".13"/>
+      <stop offset="1" stop-color="#1B7A6E" stop-opacity=".13"/>
     </linearGradient>
   </defs>
-  <g stroke="rgba(214,231,245,.09)" stroke-width="1">
+  <g stroke="rgba(211,232,226,.09)" stroke-width="1">
     <line x1="60" y1="264" x2="540" y2="264"/><line x1="60" y1="228" x2="540" y2="228"/>
     <line x1="60" y1="192" x2="540" y2="192"/><line x1="60" y1="156" x2="540" y2="156"/>
     <line x1="60" y1="120" x2="540" y2="120"/><line x1="60" y1="84" x2="540" y2="84"/>
     <line x1="180" y1="48" x2="180" y2="300"/><line x1="300" y1="48" x2="300" y2="300"/>
     <line x1="420" y1="48" x2="420" y2="300"/><line x1="540" y1="48" x2="540" y2="300"/>
   </g>
-  <g stroke="rgba(214,231,245,.42)" stroke-width="1.2">
+  <g stroke="rgba(211,232,226,.42)" stroke-width="1.2">
     <line x1="60" y1="300" x2="552" y2="300" marker-end="url(#axHead)"/>
     <line x1="60" y1="300" x2="60" y2="46" marker-end="url(#axHead)"/>
   </g>
@@ -316,10 +316,10 @@ LAB_SVG = '''<svg class="labplot" viewBox="0 0 560 344" role="img" aria-label="�
   </g>
   <polygon id="vtArea" points="60,300 60,228 60,228 60,300" fill="url(#areaFill)"/>
   <line x1="60" y1="228" x2="540" y2="84" stroke="rgba(90,199,189,.30)" stroke-width="1.6" stroke-dasharray="5 6"/>
-  <polyline id="vtLine" points="60,228" fill="none" stroke="#2A6E9E" stroke-width="2.6" stroke-linecap="round"/>
-  <line id="vtVg" x1="60" y1="228" x2="60" y2="228" stroke="rgba(214,231,245,.30)" stroke-width="1" stroke-dasharray="4 5"/>
-  <line id="vtTg" x1="60" y1="228" x2="60" y2="300" stroke="rgba(214,231,245,.26)" stroke-width="1" stroke-dasharray="4 5"/>
-  <circle id="vtDot" cx="60" cy="228" r="6.5" fill="#F3F8FD" stroke="#2A6E9E" stroke-width="2.4"/>
+  <polyline id="vtLine" points="60,228" fill="none" stroke="#1B7A6E" stroke-width="2.6" stroke-linecap="round"/>
+  <line id="vtVg" x1="60" y1="228" x2="60" y2="228" stroke="rgba(211,232,226,.30)" stroke-width="1" stroke-dasharray="4 5"/>
+  <line id="vtTg" x1="60" y1="228" x2="60" y2="300" stroke="rgba(211,232,226,.26)" stroke-width="1" stroke-dasharray="4 5"/>
+  <circle id="vtDot" cx="60" cy="228" r="6.5" fill="#F3F8FD" stroke="#1B7A6E" stroke-width="2.4"/>
   <text id="vtVlab" x="68" y="222" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#F3F8FD" direction="ltr">4.0 m/s</text>
   <text id="vtSlab" x="90" y="264" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5AC7BD" direction="ltr" opacity="0">s = 0.0 m</text>
 </svg>'''
@@ -388,7 +388,7 @@ def page_index():
       <div class="bench-card rv">
         <div class="stage-head"><span class="dot">circuit · live</span><span>V = I R</span></div>
         <svg class="circuit" viewBox="0 0 520 260" role="img" aria-label="دائرة كهربية مقفولة: بطارية 12 فولت، مقاومة 4 أوم، أميتر، ومفتاح">
-          <g fill="none" stroke="#142430" stroke-opacity=".55" stroke-width="2" stroke-linecap="round">
+          <g fill="none" stroke="#142A28" stroke-opacity=".55" stroke-width="2" stroke-linecap="round">
             <path d="M78 58 V118"/>
             <path d="M78 130 V206"/>
             <path d="M78 206 H442 V160"/>
@@ -397,18 +397,18 @@ def page_index():
             <path d="M150 58 H78"/>
             <path d="M270 58 l10 -11 l20 22 l20 -22 l20 22 l20 -22 l10 11"/>
           </g>
-          <line x1="96" y1="118" x2="60" y2="118" stroke="#142430" stroke-opacity=".55" stroke-width="2.6"/>
-          <line x1="90" y1="130" x2="66" y2="130" stroke="#142430" stroke-opacity=".55" stroke-width="2.6"/>
-          <circle cx="150" cy="58" r="3.6" fill="#142430" fill-opacity=".55"/>
-          <circle cx="210" cy="58" r="3.6" fill="#142430" fill-opacity=".55"/>
-          <line id="swLever" x1="150" y1="58" x2="210" y2="58" stroke="#1D4E7C" stroke-width="3" stroke-linecap="round"/>
+          <line x1="96" y1="118" x2="60" y2="118" stroke="#142A28" stroke-opacity=".55" stroke-width="2.6"/>
+          <line x1="90" y1="130" x2="66" y2="130" stroke="#142A28" stroke-opacity=".55" stroke-width="2.6"/>
+          <circle cx="150" cy="58" r="3.6" fill="#142A28" fill-opacity=".55"/>
+          <circle cx="210" cy="58" r="3.6" fill="#142A28" fill-opacity=".55"/>
+          <line id="swLever" x1="150" y1="58" x2="210" y2="58" stroke="#0E5B54" stroke-width="3" stroke-linecap="round"/>
           <path id="circFlow" d="M78 118 V58 H442 V206 H78 V130" fill="none" stroke="#0E8C84" stroke-opacity=".85" stroke-width="2.6" stroke-dasharray="7 11" stroke-linecap="round"/>
-          <circle cx="442" cy="132" r="28" fill="#F1F6FB" stroke="#142430" stroke-opacity=".55" stroke-width="2"/>
-          <path d="M424 120 A 24 24 0 0 1 460 120" fill="none" stroke="#142430" stroke-opacity=".22" stroke-width="2"/>
+          <circle cx="442" cy="132" r="28" fill="#F1F8F5" stroke="#142A28" stroke-opacity=".55" stroke-width="2"/>
+          <path d="M424 120 A 24 24 0 0 1 460 120" fill="none" stroke="#142A28" stroke-opacity=".22" stroke-width="2"/>
           <text x="424" y="112" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#9AA6B1" text-anchor="middle" direction="ltr">0</text>
           <text x="460" y="112" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#9AA6B1" text-anchor="middle" direction="ltr">6</text>
-          <line id="meterNeedle" x1="442" y1="132" x2="442" y2="112" stroke="#1D4E7C" stroke-width="2.2" stroke-linecap="round"/>
-          <circle cx="442" cy="132" r="2.4" fill="#1D4E7C"/>
+          <line id="meterNeedle" x1="442" y1="132" x2="442" y2="112" stroke="#0E5B54" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="442" cy="132" r="2.4" fill="#0E5B54"/>
           <text x="442" y="150" font-family="IBM Plex Mono, monospace" font-size="12" fill="#7C8894" text-anchor="middle" direction="ltr">A</text>
           <g font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#4C5C6B" direction="ltr">
             <text x="112" y="132">12 V</text>
@@ -574,7 +574,7 @@ def uicon(name):
 def uicon_img(name, idx, cid=''):
     path = uicon(name)
     fn = 'unit-%s%02d.svg' % (cid or 'x', idx)
-    svg = ('<svg viewBox="0 0 24 24" fill="none" stroke="#1D4E7C" stroke-width="1.7" '
+    svg = ('<svg viewBox="0 0 24 24" fill="none" stroke="#0E5B54" stroke-width="1.7" '
            'stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">'
            + path + '</svg>')
     (OUT / 'assets/img' / fn).write_text(svg, encoding='utf-8')
