@@ -192,7 +192,7 @@ def footer():
     <div class="ft-bot"><span>© 2026 المهندس للفيزياء · أستاذ {TEACHER['name']}</span><span>كل الحقوق محفوظة</span></div>
   </div>
 </footer>
-<script src="assets/js/app.js"></script>
+<script src="assets/js/app.js?v=3"></script>
 </body>
 </html>
 '''

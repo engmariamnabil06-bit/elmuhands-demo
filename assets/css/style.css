@@ -104,7 +104,7 @@ p{margin:0}
   mask-image:radial-gradient(120% 80% at 70% 20%,#000 30%,transparent 78%);
 }
 .hero::after{
-  content:"";position:absolute;width:640px;height:640px;border-radius:50%;
+  content:"";position:absolute;pointer-events:none;width:640px;height:640px;border-radius:50%;
   inset-inline-start:-220px;top:-260px;
   background:radial-gradient(circle,rgba(192,99,47,.30),transparent 65%);filter:blur(10px);
 }
@@ -135,7 +135,7 @@ p{margin:0}
   background:linear-gradient(160deg,#16232F 0%,#101A23 60%,#0D151C 100%);
   padding:16px 16px 8px;box-shadow:var(--shadow);overflow:hidden;
 }
-.stage-card::before{
+.stage-card::before{pointer-events:none;
   content:"";position:absolute;inset:0;
   background-image:linear-gradient(rgba(227,163,67,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(227,163,67,.10) 1px,transparent 1px);
   background-size:26px 26px;
@@ -301,7 +301,7 @@ svg.scope{display:block;width:100%;height:auto;position:relative}
 
 /* ---------- page head (inner pages) ---------- */
 .phead{background:var(--board);color:var(--chalk);padding:3rem 0 3.2rem;position:relative;overflow:hidden}
-.phead::before{
+.phead::before{pointer-events:none;
   content:"";position:absolute;inset:0;
   background-image:linear-gradient(rgba(247,241,227,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(247,241,227,.05) 1px,transparent 1px);
   background-size:34px 34px;mask-image:radial-gradient(100% 90% at 30% 0%,#000 20%,transparent 80%);
@@ -430,7 +430,7 @@ table.tbl td{padding:.6rem .4rem;border-bottom:1px solid var(--rule);color:var(-
 
 /* ---------- footer (arrangement from the Ahmed Ashraf demo) ---------- */
 .ft{position:relative;overflow:hidden;background:var(--board);border-top:1px solid rgba(227,163,67,.25);padding-top:clamp(38px,5vw,62px)}
-.ft::before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,rgba(227,163,67,.45),transparent)}
+.ft::before{pointer-events:none;content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,rgba(227,163,67,.45),transparent)}
 .ft-glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 14% 0%,rgba(227,163,67,.09),transparent 46%)}
 .ft .wrap{position:relative;z-index:2}
 .ft-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,88px)}
