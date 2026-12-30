@@ -16,4 +16,4 @@ https://engmariamnabil06-bit.github.io/elmuhands-demo/
 ## التقنيات
 HTML, CSS, JavaScript — موقع ثابت، من غير build step، والنشر على GitHub Pages.
 
-Powered by Edukova · Built by Mariam Nabil Awad
+تصميم وتطوير: مريم نبيل عوض — https://mariamnabilawad.vercel.app/
