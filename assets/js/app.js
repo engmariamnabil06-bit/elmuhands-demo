@@ -101,6 +101,7 @@
       left--;
       var m = Math.floor(left / 60), s = left % 60;
       clock.textContent = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+      if (clock.classList) clock.classList.toggle('low', left <= 60);
     }, 1000);
   }
 
