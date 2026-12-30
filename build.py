@@ -119,9 +119,9 @@ def head(title, desc, extra=''):
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <meta name="theme-color" content="#0B1A26">
-<link rel="icon" href="assets/img/photo-32.png?v=2" sizes="32x32" type="image/png">
-<link rel="icon" href="assets/img/photo-192.png?v=2" sizes="192x192" type="image/png">
-<link rel="apple-touch-icon" href="assets/img/photo-180.png?v=2">
+<link rel="icon" href="assets/img/photo-32.png?v=3" sizes="32x32" type="image/png">
+<link rel="icon" href="assets/img/photo-192.png?v=3" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/photo-180.png?v=3">
 <link rel="stylesheet" href="assets/css/style.css?v=8">
 {extra}</head>
 <body>
@@ -130,7 +130,7 @@ def head(title, desc, extra=''):
 
 def brand():
     return '''<a class="brand" href="index.html">
-  <img class="brand-mark" src="assets/img/photo-96.png?v=2" alt="" width="38" height="38">
+  <img class="brand-mark" src="assets/img/photo-96.png?v=3" alt="" width="38" height="38">
   <span class="brand-txt"><b>المهندس</b><i>للفيزياء</i></span>
 </a>'''
 
@@ -160,7 +160,7 @@ def footer():
     <div class="ft-in">
       <div class="ft-brandcol">
         <div class="ft-id">
-          <img class="ft-face" src="assets/img/photo-96.png?v=2" alt="" width="38" height="38" loading="lazy">
+          <img class="ft-face" src="assets/img/photo-96.png?v=3" alt="" width="38" height="38" loading="lazy">
           <b class="ft-wordmark">Mohamed Mostafa</b>
         </div>
         <p class="ft-tag">المهندس للفيزياء · الثانية والثالثة الثانوي · عام وأزهر</p>
@@ -360,7 +360,7 @@ def page_index():
     </div>
     <div class="stage">
       <div class="stage-card">
-        <div class="stage-head"><span class="dot">physics · live</span><span class="who"><img src="assets/img/photo-96.png?v=2" alt="البشمهندس {TEACHER['name']}"><b>محمد مصطفى</b></span></div>
+        <div class="stage-head"><span class="dot">physics · live</span><span class="who"><img src="assets/img/photo-96.png?v=3" alt="البشمهندس {TEACHER['name']}"><b>محمد مصطفى</b></span></div>
         {LAB_SVG}
         {LAB_READ}
         <p class="lab-note"><span>ميل الخط = العجلة <em>a = 2 m/s&#178;</em></span><span>والمساحة اللي تحته = المسافة المقطوعة <em>s = 32 m</em></span></p>
