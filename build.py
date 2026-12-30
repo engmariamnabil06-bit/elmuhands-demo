@@ -154,32 +154,42 @@ def nav(active=''):
 
 def footer():
     return f'''<footer class="ft">
+  <div class="ft-glow"></div>
   <div class="wrap">
-    <div class="ft-grid">
-      <div>
-        {brand()}
-        <p style="font-size:.9rem;max-width:26rem">منصة {TEACHER['brand']} للفيزياء — شرح للثانية والثالثة الثانوي، عام وأزهر: حصص مسجّلة، ورش حل مسائل، امتحانات بتتصحح فورًا، ومتابعة لكل طالب.</p>
+    <div class="ft-in">
+      <div class="ft-brandcol">
+        <div class="ft-id">
+          <img class="ft-face" src="assets/img/portrait.jpg" alt="" width="64" height="64" loading="lazy">
+          <b class="ft-wordmark">Mohamed Mostafa</b>
+        </div>
+        <p class="ft-tag">المهندس للفيزياء · الثانية والثالثة الثانوي · عام وأزهر</p>
+        <div class="ft-credit">
+          <a class="ft-name" href="https://mariamnabilawad.vercel.app/" target="_blank" rel="noopener">Built by Mariam Nabil <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+        </div>
+        <div class="ft-h">تابع البشمهندس</div>
+        <ul class="ft-rows">
+          <li><div class="ft-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="m10 9 5 3-5 3z" fill="currentColor" stroke="none"/></svg><div><span class="lbl">يوتيوب</span><span class="val"><a href="{TEACHER['channel']}" target="_blank" rel="noopener">قناة المهندس</a></span></div></div></li>
+          <li><div class="ft-row"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H7v3h3v6h3v-6h3l1-3h-4v-2c0-.6.4-1 1-1Z"/></svg><div><span class="lbl">فيسبوك</span><span class="val"><a href="{TEACHER['facebook']}" target="_blank" rel="noopener">صفحة البشمهندس</a></span></div></div></li>
+          <li><div class="ft-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg><div><span class="lbl">المكان</span><span class="val"><span>أسيوط</span></span></div></div></li>
+        </ul>
       </div>
-      <div>
-        <h5>المنصة</h5>
-        <a href="course-g2.html">الصف الثاني الثانوي</a>
-        <a href="course-g3.html">الصف الثالث الثانوي</a>
-        <a href="workshops.html">الورش</a>
-        <a href="exam.html">امتحان تجريبي</a>
-        <a href="plans.html">الباقات والأسعار</a>
-      </div>
-      <div>
-        <h5>تابع البشمهندس</h5>
-        <a href="{TEACHER['channel']}" target="_blank" rel="noopener">قناة يوتيوب</a>
-        <a href="{TEACHER['facebook']}" target="_blank" rel="noopener">صفحة فيسبوك</a>
-        <a href="login.html">دخول الطلبة</a>
-        <a href="teacher.html">لوحة المدرس</a>
+      <div class="ft-cols">
+        <div class="ft-col"><div class="ft-h2">المنصة</div><ul class="ft-links">
+          <li><a href="course-g2.html">الصف الثاني الثانوي <span>›</span></a></li>
+          <li><a href="course-g3.html">الصف الثالث الثانوي <span>›</span></a></li>
+          <li><a href="workshops.html">الورش <span>›</span></a></li>
+          <li><a href="exam.html">امتحان تجريبي <span>›</span></a></li>
+        </ul></div>
+        <div class="ft-col"><div class="ft-h2">الطلاب</div><ul class="ft-links">
+          <li><a href="plans.html">الباقات <span>›</span></a></li>
+          <li><a href="login.html">دخول الطلبة <span>›</span></a></li>
+          <li><a href="dashboard.html">لوحة الطالب <span>›</span></a></li>
+          <li><a href="teacher.html">لوحة المدرس <span>›</span></a></li>
+        </ul></div>
       </div>
     </div>
-    <div class="ft-bot">
-      <span>© 2026 {TEACHER['brand']} للفيزياء · أسيوط</span>
-      <span>تصميم وتطوير <a href="https://mariamnabilawad.vercel.app/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:3px">مريم نبيل عوض</a></span>
-    </div>
+    <div class="ft-word" aria-hidden="true">المهندس</div>
+    <div class="ft-bot"><span>© 2026 المهندس للفيزياء · أستاذ {TEACHER['name']}</span><span>كل الحقوق محفوظة</span></div>
   </div>
 </footer>
 <script src="assets/js/app.js"></script>
@@ -221,15 +231,16 @@ def page_index():
     <div class="hero-copy">
       <span class="eyebrow">فيزياء · الثانية والثالثة الثانوي · عام وأزهر</span>
       <h1>الفيزياء اللي <em>بتتحل</em>،<br>مش اللي بتتحفظ.</h1>
+      <p class="typed" aria-label="بنتعلم المقذوفات والعزم والاتزان وكمية التحرك والموجات"><span class="tw">المقذوفات</span><span class="caret" aria-hidden="true"></span></p>
       <p class="lede">منصة البشمهندس {TEACHER['name']} — حصص مسجّلة بنفس ترتيب المنهج، ورش حل مسائل، امتحانات بتتصحح في ثانية مع سبب كل إجابة، ومتابعة لكل طالب لوحده.</p>
       <div class="hero-actions">
         <a class="btn" href="course-g2.html">ابدأ من الصف الثاني</a>
         <a class="btn ghost" href="exam.html">جرّب امتحان مجاني</a>
       </div>
       <dl class="hero-stats">
-        <div><dt>{TEACHER['subs']}</dt><dd>مشترك على يوتيوب</dd></div>
-        <div><dt>{total}</dt><dd>حصة وورشة مسجّلة</dd></div>
-        <div><dt>2</dt><dd>صفوف دراسية</dd></div>
+        <div><dt data-count="14.9" data-dec="1" data-suffix="K">14.9K</dt><dd>مشترك على يوتيوب</dd></div>
+        <div><dt data-count="{total}">{total}</dt><dd>حصة وورشة مسجّلة</dd></div>
+        <div><dt data-count="2">2</dt><dd>صفوف دراسية</dd></div>
         <div><dt>أسيوط</dt><dd>كلية الهندسة</dd></div>
       </dl>
     </div>
