@@ -121,7 +121,7 @@ def head(title, desc, extra=''):
 <meta name="theme-color" content="#0E151D">
 <link rel="icon" href="assets/img/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/mark-180.png">
-<link rel="stylesheet" href="assets/css/style.css?v=4">
+<link rel="stylesheet" href="assets/css/style.css?v=5">
 {extra}</head>
 <body>
 <div class="ribbon" aria-hidden="true"></div>
@@ -192,7 +192,7 @@ def footer():
     <div class="ft-bot"><span>© 2026 المهندس للفيزياء · أستاذ {TEACHER['name']}</span><span>كل الحقوق محفوظة</span></div>
   </div>
 </footer>
-<script src="assets/js/app.js?v=4"></script>
+<script src="assets/js/app.js?v=5"></script>
 </body>
 </html>
 '''
@@ -282,55 +282,53 @@ def motifs(v=''):
 
 MOTIFS_LITE = motifs('lite')
 
-LAB_SVG = '''<svg class="labplot" viewBox="0 0 560 344" role="img" aria-label="حركة مقذوف: منحنى المسار مع متجهي السرعة والعجلة وقراءات متغيرة">
+LAB_SVG = '''<svg class="labplot" viewBox="0 0 560 344" role="img" aria-label="منحنى السرعة مع الزمن لجسم يتحرك بعجلة ثابتة: الخط مستقيم والمساحة تحته هي المسافة المقطوعة">
   <defs>
     <marker id="axHead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0 0 L10 5 L0 10 z" fill="rgba(247,241,227,.45)"/>
     </marker>
-    <marker id="vHead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0 0 L10 5 L0 10 z" fill="#E3A343"/>
-    </marker>
-    <marker id="gHead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0 0 L10 5 L0 10 z" fill="#D2733C"/>
-    </marker>
+    <linearGradient id="areaFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E3A343" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#D2733C" stop-opacity=".13"/>
+    </linearGradient>
   </defs>
   <g stroke="rgba(247,241,227,.09)" stroke-width="1">
-    <line x1="60" y1="240" x2="540" y2="240"/><line x1="60" y1="180" x2="540" y2="180"/>
-    <line x1="60" y1="120" x2="540" y2="120"/><line x1="60" y1="60" x2="540" y2="60"/>
-    <line x1="180" y1="60" x2="180" y2="300"/><line x1="300" y1="60" x2="300" y2="300"/>
-    <line x1="420" y1="60" x2="420" y2="300"/><line x1="540" y1="60" x2="540" y2="300"/>
+    <line x1="60" y1="264" x2="540" y2="264"/><line x1="60" y1="228" x2="540" y2="228"/>
+    <line x1="60" y1="192" x2="540" y2="192"/><line x1="60" y1="156" x2="540" y2="156"/>
+    <line x1="60" y1="120" x2="540" y2="120"/><line x1="60" y1="84" x2="540" y2="84"/>
+    <line x1="180" y1="48" x2="180" y2="300"/><line x1="300" y1="48" x2="300" y2="300"/>
+    <line x1="420" y1="48" x2="420" y2="300"/><line x1="540" y1="48" x2="540" y2="300"/>
   </g>
   <g stroke="rgba(247,241,227,.42)" stroke-width="1.2">
     <line x1="60" y1="300" x2="552" y2="300" marker-end="url(#axHead)"/>
     <line x1="60" y1="300" x2="60" y2="46" marker-end="url(#axHead)"/>
   </g>
   <g font-family="IBM Plex Mono, monospace" font-size="11" fill="#7F909D" direction="ltr" text-anchor="middle">
-    <text x="60" y="318">0</text><text x="180" y="318">10</text><text x="300" y="318">20</text>
-    <text x="420" y="318">30</text><text x="540" y="318">40</text>
-    <text x="552" y="334" text-anchor="end">x / m</text>
+    <text x="60" y="318">0</text><text x="180" y="318">1</text><text x="300" y="318">2</text>
+    <text x="420" y="318">3</text><text x="540" y="318">4</text>
+    <text x="552" y="334" text-anchor="end">t / s</text>
   </g>
   <g font-family="IBM Plex Mono, monospace" font-size="11" fill="#7F909D" direction="ltr" text-anchor="end">
-    <text x="50" y="304">0</text><text x="50" y="244">5</text><text x="50" y="184">10</text>
-    <text x="50" y="124">15</text><text x="50" y="64">20</text>
-    <text x="44" y="40">y / m</text>
+    <text x="50" y="304">0</text><text x="50" y="268">2</text><text x="50" y="232">4</text>
+    <text x="50" y="196">6</text><text x="50" y="160">8</text><text x="50" y="124">10</text>
+    <text x="50" y="88">12</text>
+    <text x="66" y="38" text-anchor="start">v / (m/s)</text>
   </g>
-  <path d="M60 300 C 190 -20 350 -20 484 300" fill="none" stroke="rgba(227,163,67,.28)" stroke-width="1.6" stroke-dasharray="5 6"/>
-  <line x1="60" y1="116" x2="302" y2="116" stroke="rgba(247,241,227,.22)" stroke-width="1" stroke-dasharray="4 5"/>
-  <text x="308" y="120" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#8FA0AD" direction="ltr">H = 15.3 m</text>
-  <polyline id="pjTrail" points="" fill="none" stroke="#D2733C" stroke-width="2.6" stroke-linecap="round"/>
-  <line id="pjV" x1="0" y1="0" x2="0" y2="0" stroke="#E3A343" stroke-width="2.4" marker-end="url(#vHead)"/>
-  <line id="pjG" x1="0" y1="0" x2="0" y2="0" stroke="#D2733C" stroke-width="2.2" marker-end="url(#gHead)"/>
-  <text id="pjVlab" x="0" y="0" font-family="IBM Plex Mono, monospace" font-size="11" fill="#E3A343" direction="ltr">v</text>
-  <text id="pjGlab" x="0" y="0" font-family="IBM Plex Mono, monospace" font-size="11" fill="#E89A6B" direction="ltr">g</text>
-  <circle id="pjBall" cx="60" cy="300" r="6.5" fill="#F7F1E3" stroke="#D2733C" stroke-width="2.4"/>
+  <polygon id="vtArea" points="60,300 60,228 60,228 60,300" fill="url(#areaFill)"/>
+  <line x1="60" y1="228" x2="540" y2="84" stroke="rgba(227,163,67,.30)" stroke-width="1.6" stroke-dasharray="5 6"/>
+  <polyline id="vtLine" points="60,228" fill="none" stroke="#D2733C" stroke-width="2.6" stroke-linecap="round"/>
+  <line id="vtVg" x1="60" y1="228" x2="60" y2="228" stroke="rgba(247,241,227,.30)" stroke-width="1" stroke-dasharray="4 5"/>
+  <line id="vtTg" x1="60" y1="228" x2="60" y2="300" stroke="rgba(247,241,227,.26)" stroke-width="1" stroke-dasharray="4 5"/>
+  <circle id="vtDot" cx="60" cy="228" r="6.5" fill="#F7F1E3" stroke="#D2733C" stroke-width="2.4"/>
+  <text id="vtVlab" x="68" y="222" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#F7F1E3" direction="ltr">4.0 m/s</text>
+  <text id="vtSlab" x="90" y="264" font-family="IBM Plex Mono, monospace" font-size="11" fill="#E3A343" direction="ltr" opacity="0">s = 0.0 m</text>
 </svg>'''
 
 LAB_READ = '''<div class="lab-read" dir="ltr">
-  <div><span>t</span><b id="pjT">0.00</b><i>s</i></div>
-  <div><span>x</span><b id="pjX">0.0</b><i>m</i></div>
-  <div><span>y</span><b id="pjY">0.0</b><i>m</i></div>
-  <div><span>|v|</span><b id="pjVr">20.0</b><i>m/s</i></div>
-  <div><span>&#952;</span><b id="pjA">60</b><i>deg</i></div>
+  <div><span>t</span><b id="vtT">0.00</b><i>s</i></div>
+  <div><span>v</span><b id="vtV">4.0</b><i>m/s</i></div>
+  <div><span>s</span><b id="vtS">0.0</b><i>m</i></div>
+  <div><span>a</span><b id="vtA">2.0</b><i>m/s&#178;</i></div>
 </div>'''
 
 
@@ -346,7 +344,7 @@ def page_index():
     <div class="hero-copy">
       <span class="eyebrow">فيزياء · الثانية والثالثة الثانوي · عام وأزهر</span>
       <h1>الفيزياء اللي <em>بتتحل</em>،<br>مش اللي بتتحفظ.</h1>
-      <p class="typed" aria-label="بنتعلم المقذوفات والعزم والاتزان وكمية التحرك والموجات"><span class="tw">المقذوفات</span><span class="caret" aria-hidden="true"></span></p>
+      <p class="typed" aria-label="بنتعلم الحركة في خط مستقيم وقوانين نيوتن والشغل والطاقة والدوائر الكهربية والموجات والصوت"><span class="tw">الحركة في خط مستقيم</span><span class="caret" aria-hidden="true"></span></p>
       <p class="lede">منصة البشمهندس {TEACHER['name']} — حصص مسجّلة بنفس ترتيب المنهج، ورش حل مسائل، امتحانات بتتصحح في ثانية مع سبب كل إجابة، ومتابعة لكل طالب لوحده.</p>
       <div class="hero-actions">
         <a class="btn" href="course-g2.html">ابدأ من الصف الثاني</a>
@@ -364,7 +362,8 @@ def page_index():
         <div class="stage-head"><span class="dot">physics · live</span><span class="who"><img src="assets/img/portrait.jpg" alt="البشمهندس {TEACHER['name']}"><b>محمد مصطفى</b></span></div>
         {LAB_SVG}
         {LAB_READ}
-        <div class="stage-foot"><span>u = 20 m/s · &#952; = 60&#176; · g = 9.8 m/s&#178;</span><span>R = 35.3 m · H = 15.3 m</span></div>
+        <p class="lab-note"><span>ميل الخط = العجلة <em>a = 2 m/s&#178;</em></span><span>والمساحة اللي تحته = المسافة المقطوعة <em>s = 32 m</em></span></p>
+        <div class="stage-foot"><span>u = 4 m/s · a = 2 m/s&#178; · t = 4 s</span><span>s = u t + &#189; a t&#178;</span></div>
       </div>
     </div>
     </div>
@@ -427,7 +426,7 @@ def page_index():
         <div class="frow"><span class="fname">قانون أوم</span><span class="fmath">I = V / R</span><span class="funit">A</span></div>
         <div class="frow"><span class="fname">القدرة الكهربية</span><span class="fmath">P = V I</span><span class="funit">W</span></div>
         <div class="frow"><span class="fname">السرعة بعد زمن</span><span class="fmath">v = u + a t</span><span class="funit">m/s</span></div>
-        <div class="frow"><span class="fname">مسار المقذوف</span><span class="fmath">y = u sin&#952;&#183;t &#8722; &#189; g t&#178;</span><span class="funit">m</span></div>
+        <div class="frow"><span class="fname">الإزاحة</span><span class="fmath">s = u t + &#189; a t&#178;</span><span class="funit">m</span></div>
         <div class="frow"><span class="fname">الموجات</span><span class="fmath">v = f &#955;</span><span class="funit">m/s</span></div>
         <div class="frow"><span class="fname">كمية التحرك</span><span class="fmath">p = m v</span><span class="funit">kg&#183;m/s</span></div>
       </div>
@@ -576,7 +575,7 @@ FORMULAS = {
    ('v = u + at', 'السرعة بعد زمن'),
    ('s = ut + ½at²', 'الإزاحة'),
    ('v² = u² + 2as', 'السرعة والمكان'),
-   ('y = x tanθ − gx²/2u²cos²θ', 'مسار المقذوف'),
+   ('F = ma', 'قانون نيوتن الثاني'),
    ('p = mv', 'كمية التحرك'),
    ('F·t = Δp', 'الدفع'),
    ('P = W/t', 'القدرة'),
@@ -931,7 +930,7 @@ https://engmariamnabil06-bit.github.io/elmuhands-demo/
 - امتحان بيتصحح فورًا مع سبب كل إجابة.
 - الباقات: شهري، ترم، سنة، كورس منفرد، ورشة.
 - لوحة طالب، لوحة مدرس، وصفحة دخول (ديمو).
-- تصميم مبني على هويته: كحلي غامق، كريمي، تراكوتا، وذهبي — مع شبكة ورقة رسم ومسار مقذوف وموجة.
+- تصميم مبني على هويته: كحلي غامق، كريمي، تراكوتا، وذهبي — مع شبكة ورقة رسم ومنحنى سرعة–زمن وموجة.
 
 ## التقنيات
 HTML, CSS, JavaScript — موقع ثابت، من غير build step، والنشر على GitHub Pages.

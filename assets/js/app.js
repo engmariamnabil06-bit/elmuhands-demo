@@ -105,47 +105,41 @@
   }
 
 
-  // ---------- hero: live projectile (x, y, v, g, readouts) ----------
+  // ---------- hero: live v-t graph for constant acceleration ----------
   (function () {
-    var ball = document.getElementById('pjBall');
-    if (!ball) return;
-    var U = 20, TH = 60 * Math.PI / 180, G = 9.8;
-    var VX = U * Math.cos(TH), VY = U * Math.sin(TH);
-    var TF = 2 * VY / G;                       // 3.53 s
-    var X0 = 60, Y0 = 300, SC = 12, VS = 3.0;  // 12 px per metre, 3 px per m/s
-    function px(x) { return X0 + x * SC; }
-    function py(y) { return Y0 - y * SC; }
-    var trail = document.getElementById('pjTrail');
-    var vln = document.getElementById('pjV'), gln = document.getElementById('pjG');
-    var vlab = document.getElementById('pjVlab'), glab = document.getElementById('pjGlab');
-    var rT = document.getElementById('pjT'), rX = document.getElementById('pjX'),
-        rY = document.getElementById('pjY'), rV = document.getElementById('pjVr'), rA = document.getElementById('pjA');
+    var dot = document.getElementById('vtDot');
+    if (!dot) return;
+    var U = 4, A = 2, TF = 4;                  // u = 4 m/s, a = 2 m/s^2, t = 4 s
+    var X0 = 60, Y0 = 300, TS = 120, VS = 18;  // 120 px per second, 18 px per m/s
+    function px(t) { return X0 + t * TS; }
+    function py(v) { return Y0 - v * VS; }
+    var line = document.getElementById('vtLine'), area = document.getElementById('vtArea');
+    var vg = document.getElementById('vtVg'), tg = document.getElementById('vtTg');
+    var vlab = document.getElementById('vtVlab'), slab = document.getElementById('vtSlab');
+    var rT = document.getElementById('vtT'), rV = document.getElementById('vtV'),
+        rS = document.getElementById('vtS'), rA = document.getElementById('vtA');
+    var YU = py(U);
     function set(t) {
-      var x = VX * t, y = VY * t - 0.5 * G * t * t, vy = VY - G * t;
-      var sp = Math.sqrt(VX * VX + vy * vy);
-      ball.setAttribute('cx', px(x).toFixed(1));
-      ball.setAttribute('cy', py(y).toFixed(1));
-      var pts = [], n = 54;
-      for (var i = 0; i <= n; i++) {
-        var tt = t * i / n;
-        pts.push(px(VX * tt).toFixed(1) + ',' + py(VY * tt - 0.5 * G * tt * tt).toFixed(1));
-      }
-      trail.setAttribute('points', pts.join(' '));
-      var x1 = px(x), y1 = py(y), x2 = x1 + VX * VS, y2 = y1 - vy * VS;
-      vln.setAttribute('x1', x1.toFixed(1)); vln.setAttribute('y1', y1.toFixed(1));
-      vln.setAttribute('x2', x2.toFixed(1)); vln.setAttribute('y2', y2.toFixed(1));
-      vlab.setAttribute('x', (x2 + 4).toFixed(1)); vlab.setAttribute('y', (y2 - 2).toFixed(1));
-      var gx = x1, gy = y1 + G * VS;
-      gln.setAttribute('x1', x1.toFixed(1)); gln.setAttribute('y1', y1.toFixed(1));
-      gln.setAttribute('x2', gx.toFixed(1)); gln.setAttribute('y2', gy.toFixed(1));
-      glab.setAttribute('x', (gx + 6).toFixed(1)); glab.setAttribute('y', (gy + 4).toFixed(1));
-      rT.textContent = t.toFixed(2); rX.textContent = x.toFixed(1);
-      rY.textContent = y.toFixed(1); rV.textContent = sp.toFixed(1);
-      rA.textContent = (Math.atan2(vy, VX) * 180 / Math.PI).toFixed(0);
+      var v = U + A * t, s = U * t + 0.5 * A * t * t;
+      var x = px(t), y = py(v);
+      dot.setAttribute('cx', x.toFixed(1)); dot.setAttribute('cy', y.toFixed(1));
+      line.setAttribute('points', X0 + ',' + YU + ' ' + x.toFixed(1) + ',' + y.toFixed(1));
+      area.setAttribute('points', X0 + ',' + Y0 + ' ' + X0 + ',' + YU + ' ' + x.toFixed(1) + ',' + y.toFixed(1) + ' ' + x.toFixed(1) + ',' + Y0);
+      vg.setAttribute('x2', x.toFixed(1)); vg.setAttribute('y1', y.toFixed(1)); vg.setAttribute('y2', y.toFixed(1));
+      tg.setAttribute('x1', x.toFixed(1)); tg.setAttribute('x2', x.toFixed(1)); tg.setAttribute('y1', y.toFixed(1));
+      vlab.setAttribute('x', '68'); vlab.setAttribute('y', (y - 7).toFixed(1));
+      vlab.textContent = v.toFixed(1) + ' m/s';
+      var cx = (X0 + x) / 2, cy = (y + Y0) / 2 + 5;
+      slab.setAttribute('x', Math.max(64, cx - 26).toFixed(1)); slab.setAttribute('y', cy.toFixed(1));
+      slab.textContent = 's = ' + s.toFixed(1) + ' m';
+      slab.setAttribute('opacity', t > 0.75 ? '.95' : '0');
+      rT.textContent = t.toFixed(2); rV.textContent = v.toFixed(1);
+      rS.textContent = s.toFixed(1); rA.textContent = A.toFixed(1);
     }
+    set(0);
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce) { set(TF * 0.5); return; }
-    var t0 = null, DUR = 4200, HOLD = 1400;
+    if (reduce) { set(TF * 0.75); return; }
+    var t0 = null, DUR = 4200, HOLD = 1700;
     function loop(ts) {
       if (t0 === null) t0 = ts;
       var el = ts - t0, t;
@@ -156,6 +150,31 @@
       requestAnimationFrame(loop);
     }
     requestAnimationFrame(loop);
+  })();
+
+  // ---------- hero: typing line, syllabus chapters ----------
+  (function () {
+    var el = document.querySelector('.typed .tw');
+    if (!el) return;
+    var words = ['الحركة في خط مستقيم', 'قوانين نيوتن', 'الشغل والطاقة', 'الدوائر الكهربية', 'الموجات والصوت'];
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.textContent = words[0];
+    if (reduce) return;
+    var wi = 0, ci = words[0].length, erasing = false;
+    function tick() {
+      var w = words[wi];
+      if (!erasing) {
+        ci++;
+        el.textContent = w.slice(0, ci);
+        if (ci >= w.length) { erasing = true; return setTimeout(tick, 1700); }
+        return setTimeout(tick, 80);
+      }
+      ci--;
+      el.textContent = w.slice(0, ci);
+      if (ci <= 0) { erasing = false; wi = (wi + 1) % words.length; return setTimeout(tick, 340); }
+      setTimeout(tick, 36);
+    }
+    setTimeout(tick, 2200);
   })();
 
   // ---------- bench: circuit with a switch that really opens ----------

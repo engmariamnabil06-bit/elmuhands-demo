@@ -529,12 +529,17 @@ table.tbl td{padding:.6rem .4rem;border-bottom:1px solid var(--rule);color:var(-
 
 /* ---------- hero instrument ---------- */
 svg.labplot{display:block;width:100%;height:auto;position:relative;direction:ltr}
-.lab-read{display:grid;grid-template-columns:repeat(5,1fr);gap:.4rem;position:relative;margin:.55rem 0 .1rem}
+.lab-read{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;position:relative;margin:.55rem 0 .1rem}
 .lab-read div{background:rgba(247,241,227,.05);border:1px solid rgba(247,241,227,.11);border-radius:9px;padding:.3rem .25rem;text-align:center}
 .lab-read span{display:block;font-family:var(--mono);font-size:.6rem;letter-spacing:.06em;color:#7F909D}
 .lab-read b{display:block;font-family:var(--mono);font-size:.88rem;color:var(--chalk);font-weight:600;line-height:1.35}
 .lab-read i{font-style:normal;font-family:var(--mono);font-size:.55rem;color:#8FA0AD}
-@media(max-width:520px){.lab-read{grid-template-columns:repeat(3,1fr)}.lab-read div:nth-child(4),.lab-read div:nth-child(5){display:block}}
+@media(max-width:520px){.lab-read{grid-template-columns:repeat(4,1fr);gap:.3rem}.lab-read b{font-size:.8rem}.lab-read span{font-size:.55rem}}
+.lab-note{font-family:var(--sans);font-size:.72rem;line-height:1.75;color:#9FB0BD;margin:.55rem 0 0;position:relative}
+.lab-note em{font-style:normal;font-family:var(--mono);color:#E3A343;white-space:nowrap}
+.lab-note span+span::before{content:"\00b7";margin:0 .4rem;color:#6C7C89}
+@media(max-width:560px){.lab-note span{display:block}.lab-note span+span::before{content:"";margin:0}
+svg.labplot text{font-size:17px}svg.labplot #vtVlab{font-size:13px}svg.labplot #vtSlab{font-size:13px}}
 
 /* ---------- bench: wired circuit + laws ---------- */
 .bench{background:var(--paper-2);border-bottom:1px solid var(--rule);overflow:hidden;padding:4.2rem 0}
