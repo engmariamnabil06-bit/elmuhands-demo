@@ -148,7 +148,7 @@ def nav(active=''):
     </div>
     <button class="burger" aria-label="القائمة" onclick="document.querySelector('.mnav').classList.toggle('open')">☰</button>
   </div>
-  <div class="mnav">{mlinks}</div>
+  <div class="mnav">{mlinks}<div class="mnav-cta"><a class="btn ghost sm" href="login.html">دخول الطلبة</a><a class="btn sm" href="plans.html">اشترك</a></div></div>
 </header>
 '''
 

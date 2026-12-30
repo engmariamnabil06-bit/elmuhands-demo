@@ -85,10 +85,15 @@ p{margin:0}
 .navlinks a:hover{color:#fff}
 .navlinks a:hover::after{transform:scaleX(1)}
 .nav-cta{display:flex;gap:.6rem;align-items:center}
+.nav-cta .btn.ghost{color:#F2EADA;border:1px solid rgba(242,234,218,.46);background:rgba(242,234,218,.07);font-weight:600}
+.nav-cta .btn.ghost:hover{color:#fff;border-color:var(--brass);background:rgba(227,163,67,.20)}
 .burger{display:none;background:none;border:0;color:var(--chalk);font-size:1.5rem;line-height:1;padding:.2rem .3rem}
 .mnav{display:none;border-top:1px solid rgba(247,241,227,.1);background:var(--board)}
 .mnav.open{display:block}
 .mnav a{display:block;padding:.85rem 24px;color:#CFD8E0;border-bottom:1px solid rgba(247,241,227,.07);font-size:.95rem}
+.mnav-cta{display:flex;gap:.6rem;padding:.9rem 24px 1.1rem}
+.mnav-cta .btn{flex:1;justify-content:center;text-align:center}
+.mnav-cta .btn.ghost{color:#F2EADA;border-color:rgba(242,234,218,.46);background:rgba(242,234,218,.07);font-weight:600}
 @media(max-width:900px){
   .navlinks,.nav-cta{display:none}
   .burger{display:block;margin-inline-start:auto}
