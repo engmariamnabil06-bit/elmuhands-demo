@@ -164,7 +164,7 @@ def footer():
         </div>
         <p class="ft-tag">المهندس للفيزياء · الثانية والثالثة الثانوي · عام وأزهر</p>
         <div class="ft-credit">
-          <a class="ft-name" href="https://mariamnabilawad.vercel.app/" target="_blank" rel="noopener">Built by Mariam Nabil <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          <a class="ft-name" href="https://mariamnabilawad.vercel.app/" target="_blank" rel="noopener">Built by Mariam Nabil Awad <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         </div>
         <div class="ft-h">تابع البشمهندس</div>
         <ul class="ft-rows">
@@ -619,16 +619,16 @@ def page_plans():
 <section class="sec">
   <div class="wrap">
     <div class="plans">
-      <div class="plan rv"><h4>الورشة</h4><div class="price">75 <small>ج</small></div><ul><li>ورشة واحدة كاملة</li><li>ملزمة المسائل</li><li>امتحان آخر الورشة</li></ul><a class="btn ghost sm" href="login.html">اشترك</a></div>
-      <div class="plan rv"><h4>الشهر</h4><div class="price">150 <small>ج / شهر</small></div><ul><li>كل حصص الصف</li><li>كل الامتحانات</li><li>متابعة في لوحة الطالب</li></ul><a class="btn ghost sm" href="login.html">اشترك</a></div>
-      <div class="plan pick rv"><h4>الترم</h4><div class="price">400 <small>ج / ترم</small></div><ul><li>كل حصص الصف</li><li>كل الامتحانات</li><li>الورش السبعة</li><li>مراجعة آخر الترم</li></ul><a class="btn sm" href="login.html">اشترك</a></div>
-      <div class="plan rv"><h4>السنة</h4><div class="price">700 <small>ج / سنة</small></div><ul><li>كل حاجة طول السنة</li><li>مراجعة الفصل الأول</li><li>مذكرة كنز الوزارة</li></ul><a class="btn ghost sm" href="login.html">اشترك</a></div>
+      <div class="plan rv"><h4>الورشة</h4><div class="price">75 <small>ج</small></div><ul><li>ورشة واحدة كاملة</li><li>ملزمة المسائل</li><li>امتحان آخر الورشة</li></ul><a class="btn ghost sm" href="https://www.facebook.com/elmuhands1" target="_blank" rel="noopener">اشترك</a></div>
+      <div class="plan rv"><h4>الشهر</h4><div class="price">150 <small>ج / شهر</small></div><ul><li>كل حصص الصف</li><li>كل الامتحانات</li><li>متابعة في لوحة الطالب</li></ul><a class="btn ghost sm" href="https://www.facebook.com/elmuhands1" target="_blank" rel="noopener">اشترك</a></div>
+      <div class="plan pick rv"><h4>الترم</h4><div class="price">400 <small>ج / ترم</small></div><ul><li>كل حصص الصف</li><li>كل الامتحانات</li><li>الورش السبعة</li><li>مراجعة آخر الترم</li></ul><a class="btn sm" href="https://www.facebook.com/elmuhands1" target="_blank" rel="noopener">اشترك</a></div>
+      <div class="plan rv"><h4>السنة</h4><div class="price">700 <small>ج / سنة</small></div><ul><li>كل حاجة طول السنة</li><li>مراجعة الفصل الأول</li><li>مذكرة كنز الوزارة</li></ul><a class="btn ghost sm" href="https://www.facebook.com/elmuhands1" target="_blank" rel="noopener">اشترك</a></div>
     </div>
     <div class="grid-2" style="margin-top:2.4rem">
       <div class="panel"><h3>الكورس المنفرد</h3><p style="font-size:.92rem;color:var(--ink-2)">مش محتاج السنة كلها؟ كورس واحد بكل حصصه وامتحاناته بـ 200 ج.</p><a class="btn ghost sm" style="margin-top:.9rem" href="course-g3.html">اختار كورس</a></div>
       <div class="panel"><h3>الدفع</h3><p style="font-size:.92rem;color:var(--ink-2)">فودافون كاش أو إنستاباي على رقم المنصة، والاشتراك بيتفتح بعد التأكيد. ولو حصلت مشكلة في الدفع، كلّم البشمهندس على فيسبوك.</p></div>
     </div>
-    <p class="note">الأسعار مبدئية وبتتظبط من لوحة المدرس.</p>
+    <p class="note">الأسعار مبدئية وبتتظبط من لوحة المدرس. الدفع الأونلاين مش مفعّل في الديمو — زرار «اشترك» بيفتح صفحة البشمهندس على فيسبوك.</p>
   </div>
 </section>
 </main>
@@ -642,6 +642,7 @@ def page_login():
   <form class="auth-card" onsubmit="event.preventDefault();location.href='dashboard.html'">
     <h1>دخول الطلبة</h1>
     <p>ادخل على لوحتك: الحصص، الامتحانات، ووقفت فين.</p>
+    <p class="note" style="text-align:center">الدخول هنا تجريبي للعرض — مفيش حسابات حقيقية متصلة، وأي بيانات بتفتح لوحة الطالب كنموذج.</p>
     <div class="field"><label for="e">الإيميل أو رقم الموبايل</label><input id="e" type="text" placeholder="name@example.com" autocomplete="username"></div>
     <div class="field"><label for="p">كلمة السر</label><input id="p" type="password" placeholder="••••••••" autocomplete="current-password"></div>
     <button class="btn" style="width:100%" type="submit">دخول</button>
@@ -660,6 +661,7 @@ def page_dashboard():
     <div class="crumbs"><a href="index.html">الرئيسية</a><span>/</span><span>لوحة الطالب</span></div>
     <h1>لوحة الطالب</h1>
     <p>وقفت فين، واللي بعده، ودرجة آخر امتحان — كله في مكان واحد.</p>
+    <p class="note" style="margin-top:.4rem">الأرقام دي بيانات تجريبية للعرض، مش حساب طالب حقيقي.</p>
   </div>
 </section>
 <section class="sec tight">
@@ -728,8 +730,8 @@ def page_teacher():
         <p style="font-size:.9rem;color:var(--ink-2)">اختار الوحدة، حدد عدد الأسئلة والوقت، والمنصة تجهز الأسئلة وتصحح لوحدها.</p>
         <div class="field" style="margin-top:.8rem"><label>الوحدة</label><input value="الباب الأول — الكهربية" readonly></div>
         <div class="field"><label>عدد الأسئلة</label><input value="6" readonly></div>
-        <button class="btn sm" type="button">تجهيز الامتحان</button>
-        <p class="note">ده شكل اللوحة في الديمو — الأزرار مش شغالة.</p>
+        <button class="btn sm" type="button" id="mkexam">تجهيز الامتحان</button>
+        <p class="note" id="mkout">في الديمو الأزرار بتعمل الشكل بس — دي معاينة لوحة المدرس.</p>
       </div>
     </div>
   </div>

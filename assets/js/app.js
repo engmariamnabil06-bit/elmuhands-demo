@@ -103,4 +103,13 @@
       clock.textContent = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
     }, 1000);
   }
+
+  var mk=document.getElementById('mkexam');
+  if(mk){
+    mk.addEventListener('click',function(){
+      var o=document.getElementById('mkout');
+      if(o){o.innerHTML='الامتحان اتجهز: 6 أسئلة على «الكهربية» — <a href="exam.html" style="color:inherit;text-decoration:underline">شوف الامتحان</a>';}
+      mk.textContent='اتجهز ✓';
+    });
+  }
 })();
