@@ -241,8 +241,15 @@ svg.scope{display:block;width:100%;height:auto;position:relative}
   border:1px solid var(--rule);border-radius:var(--r);background:#fff;padding:1.35rem;
   display:flex;flex-direction:column;gap:.7rem;position:relative;
 }
-.plan.pick{border-color:var(--terra);box-shadow:0 22px 44px -30px rgba(192,99,47,.8)}
-.plan.pick::after{content:"الأكثر اختيارًا";position:absolute;top:-11px;inset-inline-start:1.1rem;background:var(--terra);color:#fff;font-size:.68rem;padding:.2rem .6rem;border-radius:999px}
+.plan.pick{background:linear-gradient(165deg,#D2733C,#C0632F 60%,#A9531F);border-color:var(--terra-2);color:#FFF6EC;box-shadow:0 22px 46px -30px rgba(192,99,47,.9)}
+.plan.pick h4{color:#FFF6EC}
+.plan.pick .price{color:#FFF6EC}
+.plan.pick .price small{color:rgba(255,246,236,.78)}
+.plan.pick ul{color:rgba(255,246,236,.92)}
+.plan.pick ul li::before{color:#FFE2C6}
+.plan.pick .btn{background:#121A21;color:#FFF6EC;border-color:#121A21}
+.plan.pick .btn:hover{background:#000;color:#fff}
+.pick-tag{display:inline-block;align-self:flex-start;background:#12100D;color:#E4C169;font-size:.66rem;letter-spacing:.02em;padding:.16rem .55rem;font-weight:600;margin-bottom:.1rem;z-index:3}
 .plan h4{font-size:1rem}
 .plan .price{font-family:var(--mono);font-size:1.9rem;font-weight:600;line-height:1}
 .plan .price small{font-size:.72rem;color:var(--ink-3);font-weight:400}
