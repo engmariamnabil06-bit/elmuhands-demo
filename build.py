@@ -124,6 +124,7 @@ def head(title, desc, extra=''):
 <link rel="stylesheet" href="assets/css/style.css">
 {extra}</head>
 <body>
+<div class="ribbon" aria-hidden="true"></div>
 '''
 
 def brand():
@@ -177,7 +178,7 @@ def footer():
     </div>
     <div class="ft-bot">
       <span>© 2026 {TEACHER['brand']} للفيزياء · أسيوط</span>
-      <span>Powered by Edukova · Built by Mariam Nabil Awad</span>
+      <span>تصميم وتطوير <a href="https://mariamnabilawad.vercel.app/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:3px">مريم نبيل عوض</a></span>
     </div>
   </div>
 </footer>

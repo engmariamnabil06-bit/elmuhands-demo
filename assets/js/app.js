@@ -1,12 +1,18 @@
 /* المهندس للفيزياء — interactions */
 (function () {
   // reveal on scroll
+  var AUTO = '.sec-head, .ccard, .plan, .kpi, .panel, .fact, .unit, .exam-card, .about-photo, .about > div, .steps .step, .wcard';
+  [].slice.call(document.querySelectorAll(AUTO)).forEach(function(el){ if(!el.classList.contains('rv')) el.classList.add('rv'); });
   var rvs = document.querySelectorAll('.rv');
   if ('IntersectionObserver' in window && rvs.length) {
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    rvs.forEach(function (el, i) { el.style.transitionDelay = (i % 4) * 60 + 'ms'; io.observe(el); });
+    rvs.forEach(function (el) {
+      var sibs = [].slice.call(el.parentNode.children).filter(function (c) { return c.classList.contains('rv'); });
+      el.style.transitionDelay = (Math.min(sibs.indexOf(el), 6) * 70) + 'ms';
+      io.observe(el);
+    });
   } else { rvs.forEach(function (el) { el.classList.add('in'); }); }
   // safety: never leave content hidden if the observer does not fire
   setTimeout(function () { rvs.forEach(function (el) { el.classList.add('in'); }); }, 1200);

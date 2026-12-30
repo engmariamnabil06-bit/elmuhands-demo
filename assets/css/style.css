@@ -390,3 +390,40 @@ table.tbl td{padding:.6rem .4rem;border-bottom:1px solid var(--rule);color:var(-
 
 /* ---------- phead ghost formula ---------- */
 .phead .ghost{position:absolute;inset-inline-start:3%;bottom:-.15em;font-family:var(--mono);font-size:clamp(2.4rem,5.4vw,4.2rem);color:rgba(227,163,67,.13);direction:ltr;pointer-events:none;white-space:nowrap;letter-spacing:-.03em}
+
+/* ================= motion ================= */
+@keyframes riseIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.hero-copy .eyebrow{animation:riseIn .9s .05s both}
+.hero h1{animation:riseIn 1s .12s both}
+.hero .lede{animation:riseIn 1s .24s both}
+.hero .hero-actions{animation:riseIn 1s .36s both}
+.hero .hero-stats{animation:riseIn 1s .46s both}
+.stage{animation:riseIn 1.1s .2s both}
+.stage-card{animation:floaty 9s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.hero::after{animation:drift 24s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(6%,4%,0) scale(1.08)}}
+.hero::before{animation:gridDrift 40s linear infinite alternate}
+@keyframes gridDrift{from{background-position:0 0}to{background-position:68px 34px}}
+
+.card,.plan,.wcard,.kpi,.panel,.ccard{position:relative;overflow:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s}
+.ccard::after,.plan::after,.wcard::after,.kpi::after,.panel::after{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s;
+  background:radial-gradient(240px circle at var(--mx,50%) var(--my,0%),rgba(227,163,67,.16),transparent 62%);
+}
+.ccard:hover::after,.plan:hover::after,.wcard:hover::after,.kpi:hover::after,.panel:hover::after{opacity:1}
+.row .thumb{transition:transform .35s ease,filter .35s ease}
+.row:hover .thumb{transform:scale(1.07);filter:saturate(1.06)}
+.row::after{content:"←";position:absolute;inset-inline-start:.5rem;top:50%;transform:translateY(-50%) translateX(8px);opacity:0;color:var(--terra);transition:.3s;font-size:.85rem}
+.row{position:relative}
+.row:hover::after{opacity:1;transform:translateY(-50%) translateX(0)}
+.sec.dark{position:relative;overflow:hidden}
+.sec.dark::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background:radial-gradient(40% 44% at 78% 18%,rgba(227,163,67,.10),transparent 70%);
+  animation:drift 26s ease-in-out infinite alternate}
+.ribbon{position:fixed;top:0;inset-inline-start:0;height:2px;width:100%;transform:scaleX(0);transform-origin:right;background:linear-gradient(90deg,var(--terra),var(--brass));z-index:99;pointer-events:none;opacity:.95}
+@media(prefers-reduced-motion:reduce){
+  .hero-copy .eyebrow,.hero h1,.hero .lede,.hero .hero-actions,.hero .hero-stats,.stage,.stage-card,.hero::after,.hero::before,.sec.dark::after,.trace,.trace-2,.pulse{animation:none!important;opacity:1!important;transform:none!important;stroke-dashoffset:0!important}
+  .ribbon{display:none}
+  .rv{opacity:1!important;transform:none!important}
+}
