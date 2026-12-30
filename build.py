@@ -121,7 +121,7 @@ def head(title, desc, extra=''):
 <meta name="theme-color" content="#0E151D">
 <link rel="icon" href="assets/img/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/mark-180.png">
-<link rel="stylesheet" href="assets/css/style.css?v=3">
+<link rel="stylesheet" href="assets/css/style.css?v=4">
 {extra}</head>
 <body>
 <div class="ribbon" aria-hidden="true"></div>
@@ -192,33 +192,147 @@ def footer():
     <div class="ft-bot"><span>© 2026 المهندس للفيزياء · أستاذ {TEACHER['name']}</span><span>كل الحقوق محفوظة</span></div>
   </div>
 </footer>
-<script src="assets/js/app.js?v=3"></script>
+<script src="assets/js/app.js?v=4"></script>
 </body>
 </html>
 '''
 
-HERO_SVG = '''<svg class="scope" viewBox="0 0 520 300" role="img" aria-label="مسار مقذوف وموجة">
+MOTIFS_SVG = '''<div class="motifs{v}" aria-hidden="true">
+<svg viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid slice">
   <defs>
-    <linearGradient id="arcg" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#C0632F"/><stop offset=".55" stop-color="#E3A343"/><stop offset="1" stop-color="#F7F1E3"/>
-    </linearGradient>
-    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M0 0 L10 5 L0 10 z" fill="#E3A343"/>
+    <marker id="mfArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#16212B" fill-opacity=".30"/>
     </marker>
   </defs>
-  <line x1="20" y1="238" x2="500" y2="238" stroke="rgba(247,241,227,.28)" stroke-width="1"/>
-  <path class="trace" d="M40 238 Q 260 -6 480 238" fill="none" stroke="url(#arcg)" stroke-width="2.6"/>
-  <path d="M40 238 l 46 -24" stroke="#E3A343" stroke-width="2" marker-end="url(#arrow)"/>
-  <path d="M120 146 l 30 30" stroke="#E3A343" stroke-width="2" marker-end="url(#arrow)"/>
-  <path d="M260 116 l 0 40" stroke="#C0632F" stroke-width="2" marker-end="url(#arrow)"/>
-  <circle cx="40" cy="238" r="4.5" fill="#F7F1E3"/>
-  <circle cx="260" cy="116" r="4.5" fill="#E3A343" class="pulse"/>
-  <circle cx="480" cy="238" r="4.5" fill="#F7F1E3"/>
-  <path class="trace-2" d="M40 286 q 30 -26 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0" fill="none" stroke="rgba(227,163,67,.55)" stroke-width="1.8"/>
-  <text x="252" y="100" fill="#8FA0AD" font-size="11" font-family="IBM Plex Mono, monospace">H</text>
-  <text x="46" y="228" fill="#8FA0AD" font-size="11" font-family="IBM Plex Mono, monospace">v₀</text>
-  <text x="466" y="228" fill="#8FA0AD" font-size="11" font-family="IBM Plex Mono, monospace">R</text>
+  <g class="m-formulas" font-family="IBM Plex Mono, monospace" fill="#16212B" fill-opacity=".085" font-size="22" direction="ltr">
+    <text x="150" y="128">F = m a</text>
+    <text x="880" y="352">&#955; = v / f</text>
+    <text x="470" y="712">E = &#189; m v&#178;</text>
+    <text x="1000" y="612">V = I R</text>
+    <text x="258" y="404">T = 2&#960; &#8730;(L/g)</text>
+    <text x="700" y="452">p = m v</text>
+    <text x="1020" y="118">y = u sin&#952;&#183;t &#8722; &#189; g t&#178;</text>
+  </g>
+
+  <g transform="translate(985,70)">
+    <g class="m-pend" fill="none" stroke="#C0632F" stroke-opacity=".30" stroke-width="1.6" stroke-linecap="round">
+      <path d="M-56 128 A 64 64 0 0 1 56 128" stroke-dasharray="4 7" stroke-opacity=".22"/>
+      <line x1="0" y1="0" x2="0" y2="152"/>
+      <circle cx="0" cy="152" r="12" fill="#C0632F" fill-opacity=".20"/>
+      <circle cx="0" cy="0" r="3.5" fill="#16212B" fill-opacity=".25" stroke="none"/>
+    </g>
+  </g>
+
+  <g transform="translate(196,238)">
+    <g fill="none" stroke="#C0632F" stroke-opacity=".20" stroke-width="1.4">
+      <ellipse rx="78" ry="27"/>
+      <g transform="rotate(60)"><ellipse rx="78" ry="27"/></g>
+      <g transform="rotate(120)"><ellipse rx="78" ry="27"/></g>
+    </g>
+    <circle r="7" fill="#C0632F" fill-opacity=".28"/>
+    <g class="m-e1"><circle cx="78" cy="0" r="4.6" fill="#C0632F" fill-opacity=".45"/></g>
+    <g transform="rotate(60)"><g class="m-e2"><circle cx="78" cy="0" r="4.6" fill="#C0632F" fill-opacity=".45"/></g></g>
+    <g transform="rotate(120)"><g class="m-e3"><circle cx="78" cy="0" r="4.6" fill="#C0632F" fill-opacity=".45"/></g></g>
+  </g>
+
+  <g class="m-lens" transform="translate(660,150)" fill="none" stroke="#16212B" stroke-opacity=".22" stroke-width="1.4">
+    <line x1="-118" y1="0" x2="150" y2="0"/>
+    <ellipse rx="9" ry="62" stroke-opacity=".30"/>
+    <line x1="-96" y1="-42" x2="0" y2="-42"/>
+    <line x1="0" y1="-42" x2="118" y2="0"/>
+    <line x1="-96" y1="-42" x2="118" y2="46"/>
+    <line x1="118" y1="0" x2="118" y2="46" stroke-dasharray="3 5" stroke-opacity=".16"/>
+    <circle cx="118" cy="0" r="3.5" fill="#16212B" fill-opacity=".30" stroke="none"/>
+    <circle cx="-118" cy="0" r="3.5" fill="#16212B" fill-opacity=".22" stroke="none"/>
+  </g>
+
+  <g transform="translate(190,516)" fill="none" stroke="#16212B" stroke-opacity=".26" stroke-width="1.6">
+    <g class="m-fbd">
+      <rect x="-26" y="-26" width="52" height="52" rx="4" fill="#16212B" fill-opacity=".05"/>
+      <line x1="0" y1="-26" x2="0" y2="-84" marker-end="url(#mfArrow)"/>
+      <line x1="0" y1="26" x2="0" y2="84" marker-end="url(#mfArrow)"/>
+      <line x1="26" y1="0" x2="84" y2="0" marker-end="url(#mfArrow)"/>
+    </g>
+  </g>
+  <g class="m-fbd-lab" transform="translate(190,516)" font-family="IBM Plex Mono, monospace" font-size="15" fill="#16212B" fill-opacity=".26" direction="ltr">
+    <text x="-6" y="-98" text-anchor="middle">N</text>
+    <text x="-6" y="108" text-anchor="middle">mg</text>
+    <text x="96" y="-6">F</text>
+  </g>
+
+  <g transform="translate(96,626)" fill="none" stroke="#C0632F" stroke-opacity=".26" stroke-width="1.6">
+    <g class="m-wave">
+      <path d="M0 0 q 42 -34 84 0 t 84 0 t 84 0 t 84 0 t 84 0 t 84 0"/>
+    </g>
+  </g>
+
+  <g class="m-circuit" transform="translate(846,566)" fill="none" stroke="#16212B" stroke-opacity=".22" stroke-width="1.5">
+    <path d="M0 0 H172 V86 H0 Z"/>
+    <line x1="-9" y1="0" x2="9" y2="0" stroke-opacity=".34"/>
+    <line x1="0" y1="-9" x2="0" y2="9" stroke-opacity=".34"/>
+    <path d="M60 0 l9 -10 l18 20 l18 -20 l18 20 l18 -20 l9 10"/>
+    <circle cx="172" cy="43" r="12"/>
+    <path d="M166 43 h12 M172 37 v12" stroke-opacity=".3"/>
+    <path class="m-flow" d="M0 0 H172 V86 H0 Z" stroke="#C0632F" stroke-opacity=".40" stroke-width="2"/>
+  </g>
+</svg></div>'''
+
+def motifs(v=''):
+    return MOTIFS_SVG.replace('{v}', (' ' + v if v else ''))
+
+MOTIFS_LITE = motifs('lite')
+
+LAB_SVG = '''<svg class="labplot" viewBox="0 0 560 344" role="img" aria-label="حركة مقذوف: منحنى المسار مع متجهي السرعة والعجلة وقراءات متغيرة">
+  <defs>
+    <marker id="axHead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="rgba(247,241,227,.45)"/>
+    </marker>
+    <marker id="vHead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#E3A343"/>
+    </marker>
+    <marker id="gHead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#D2733C"/>
+    </marker>
+  </defs>
+  <g stroke="rgba(247,241,227,.09)" stroke-width="1">
+    <line x1="60" y1="240" x2="540" y2="240"/><line x1="60" y1="180" x2="540" y2="180"/>
+    <line x1="60" y1="120" x2="540" y2="120"/><line x1="60" y1="60" x2="540" y2="60"/>
+    <line x1="180" y1="60" x2="180" y2="300"/><line x1="300" y1="60" x2="300" y2="300"/>
+    <line x1="420" y1="60" x2="420" y2="300"/><line x1="540" y1="60" x2="540" y2="300"/>
+  </g>
+  <g stroke="rgba(247,241,227,.42)" stroke-width="1.2">
+    <line x1="60" y1="300" x2="552" y2="300" marker-end="url(#axHead)"/>
+    <line x1="60" y1="300" x2="60" y2="46" marker-end="url(#axHead)"/>
+  </g>
+  <g font-family="IBM Plex Mono, monospace" font-size="11" fill="#7F909D" direction="ltr" text-anchor="middle">
+    <text x="60" y="318">0</text><text x="180" y="318">10</text><text x="300" y="318">20</text>
+    <text x="420" y="318">30</text><text x="540" y="318">40</text>
+    <text x="552" y="334" text-anchor="end">x / m</text>
+  </g>
+  <g font-family="IBM Plex Mono, monospace" font-size="11" fill="#7F909D" direction="ltr" text-anchor="end">
+    <text x="50" y="304">0</text><text x="50" y="244">5</text><text x="50" y="184">10</text>
+    <text x="50" y="124">15</text><text x="50" y="64">20</text>
+    <text x="44" y="40">y / m</text>
+  </g>
+  <path d="M60 300 C 190 -20 350 -20 484 300" fill="none" stroke="rgba(227,163,67,.28)" stroke-width="1.6" stroke-dasharray="5 6"/>
+  <line x1="60" y1="116" x2="302" y2="116" stroke="rgba(247,241,227,.22)" stroke-width="1" stroke-dasharray="4 5"/>
+  <text x="308" y="120" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#8FA0AD" direction="ltr">H = 15.3 m</text>
+  <polyline id="pjTrail" points="" fill="none" stroke="#D2733C" stroke-width="2.6" stroke-linecap="round"/>
+  <line id="pjV" x1="0" y1="0" x2="0" y2="0" stroke="#E3A343" stroke-width="2.4" marker-end="url(#vHead)"/>
+  <line id="pjG" x1="0" y1="0" x2="0" y2="0" stroke="#D2733C" stroke-width="2.2" marker-end="url(#gHead)"/>
+  <text id="pjVlab" x="0" y="0" font-family="IBM Plex Mono, monospace" font-size="11" fill="#E3A343" direction="ltr">v</text>
+  <text id="pjGlab" x="0" y="0" font-family="IBM Plex Mono, monospace" font-size="11" fill="#E89A6B" direction="ltr">g</text>
+  <circle id="pjBall" cx="60" cy="300" r="6.5" fill="#F7F1E3" stroke="#D2733C" stroke-width="2.4"/>
 </svg>'''
+
+LAB_READ = '''<div class="lab-read" dir="ltr">
+  <div><span>t</span><b id="pjT">0.00</b><i>s</i></div>
+  <div><span>x</span><b id="pjX">0.0</b><i>m</i></div>
+  <div><span>y</span><b id="pjY">0.0</b><i>m</i></div>
+  <div><span>|v|</span><b id="pjVr">20.0</b><i>m/s</i></div>
+  <div><span>&#952;</span><b id="pjA">60</b><i>deg</i></div>
+</div>'''
+
 
 def page_index():
     g2n = sum(len(u['lessons']) for u in DATA['g2']['units'])
@@ -227,6 +341,7 @@ def page_index():
     body = f'''{nav()}
 <main>
 <section class="hero">
+  {motifs('hero')}
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <span class="eyebrow">فيزياء · الثانية والثالثة الثانوي · عام وأزهر</span>
@@ -246,13 +361,12 @@ def page_index():
     </div>
     <div class="stage">
       <div class="stage-card">
-        <div class="stage-head"><span class="dot">physics · live board</span><span>y(x)</span></div>
-        {HERO_SVG}
-        <div class="stage-foot"><span>المقذوفات · الحركة في بُعدين</span><span>g = 9.8 m/s²</span></div>
-        <span class="chip c1">v² = u² + 2as</span>
-        <span class="chip c2">T = 2π√(L/g)</span>
+        <div class="stage-head"><span class="dot">physics · live</span><span class="who"><img src="assets/img/portrait.jpg" alt="البشمهندس {TEACHER['name']}"><b>محمد مصطفى</b></span></div>
+        {LAB_SVG}
+        {LAB_READ}
+        <div class="stage-foot"><span>u = 20 m/s · &#952; = 60&#176; · g = 9.8 m/s&#178;</span><span>R = 35.3 m · H = 15.3 m</span></div>
       </div>
-      <img class="portrait" src="assets/img/portrait.jpg" alt="البشمهندس {TEACHER['name']}">
+    </div>
     </div>
   </div>
 </section>
@@ -263,6 +377,64 @@ def page_index():
     <span>v = u + at</span><span>F = ma</span><span>I = V/R</span><span>T = 2π√(L/g)</span><span>λ = v/f</span><span>P = VI</span><span>p = mv</span><span>E = ½mv²</span>
   </div>
 </div>
+
+<section class="sec bench">
+  {MOTIFS_LITE}
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="eyebrow">على السبورة</span><h2>الشكل والقانون</h2></div>
+      <p>الدائرة متوصلة سلك بسلك، والمفتاح بيقفل ويفتح فعلاً — والأرقام كلها طالعة من قانون أوم نفسه، مش صورة مرسومة.</p>
+    </div>
+    <div class="bench-grid">
+      <div class="bench-card rv">
+        <div class="stage-head"><span class="dot">circuit · live</span><span>V = I R</span></div>
+        <svg class="circuit" viewBox="0 0 520 260" role="img" aria-label="دائرة كهربية مقفولة: بطارية 12 فولت، مقاومة 4 أوم، أميتر، ومفتاح">
+          <g fill="none" stroke="#16212B" stroke-opacity=".55" stroke-width="2" stroke-linecap="round">
+            <path d="M78 58 V118"/>
+            <path d="M78 130 V206"/>
+            <path d="M78 206 H442 V160"/>
+            <path d="M442 104 V58 H370"/>
+            <path d="M270 58 H210"/>
+            <path d="M150 58 H78"/>
+            <path d="M270 58 l10 -11 l20 22 l20 -22 l20 22 l20 -22 l10 11"/>
+          </g>
+          <line x1="96" y1="118" x2="60" y2="118" stroke="#16212B" stroke-opacity=".55" stroke-width="2.6"/>
+          <line x1="90" y1="130" x2="66" y2="130" stroke="#16212B" stroke-opacity=".55" stroke-width="2.6"/>
+          <circle cx="150" cy="58" r="3.6" fill="#16212B" fill-opacity=".55"/>
+          <circle cx="210" cy="58" r="3.6" fill="#16212B" fill-opacity=".55"/>
+          <line id="swLever" x1="150" y1="58" x2="210" y2="58" stroke="#C0632F" stroke-width="3" stroke-linecap="round"/>
+          <path id="circFlow" d="M78 118 V58 H442 V206 H78 V130" fill="none" stroke="#C0632F" stroke-opacity=".85" stroke-width="2.6" stroke-dasharray="7 11" stroke-linecap="round"/>
+          <circle cx="442" cy="132" r="28" fill="#FBF6EC" stroke="#16212B" stroke-opacity=".55" stroke-width="2"/>
+          <path d="M424 120 A 24 24 0 0 1 460 120" fill="none" stroke="#16212B" stroke-opacity=".22" stroke-width="2"/>
+          <text x="424" y="112" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#9AA6B1" text-anchor="middle" direction="ltr">0</text>
+          <text x="460" y="112" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#9AA6B1" text-anchor="middle" direction="ltr">6</text>
+          <line id="meterNeedle" x1="442" y1="132" x2="442" y2="112" stroke="#C0632F" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="442" cy="132" r="2.4" fill="#C0632F"/>
+          <text x="442" y="150" font-family="IBM Plex Mono, monospace" font-size="12" fill="#7C8894" text-anchor="middle" direction="ltr">A</text>
+          <g font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#4C5C6B" direction="ltr">
+            <text x="112" y="132">12 V</text>
+            <text x="52" y="116" font-size="13" text-anchor="end">+</text>
+            <text x="52" y="142" font-size="13" text-anchor="end">&#8722;</text>
+            <text x="320" y="86" text-anchor="middle">R = 4 &#937;</text>
+          </g>
+        </svg>
+        <div class="circuit-foot">
+          <button class="btn ghost sm" id="switchBtn" type="button">افتح المفتاح</button>
+          <span class="circ-read" id="circRead" dir="ltr">I = V / R = 12 V &#247; 4 &#937; = 3.0 A</span>
+        </div>
+      </div>
+      <div class="bench-formulas rv">
+        <div class="frow"><span class="fname">قانون أوم</span><span class="fmath">I = V / R</span><span class="funit">A</span></div>
+        <div class="frow"><span class="fname">القدرة الكهربية</span><span class="fmath">P = V I</span><span class="funit">W</span></div>
+        <div class="frow"><span class="fname">السرعة بعد زمن</span><span class="fmath">v = u + a t</span><span class="funit">m/s</span></div>
+        <div class="frow"><span class="fname">مسار المقذوف</span><span class="fmath">y = u sin&#952;&#183;t &#8722; &#189; g t&#178;</span><span class="funit">m</span></div>
+        <div class="frow"><span class="fname">الموجات</span><span class="fmath">v = f &#955;</span><span class="funit">m/s</span></div>
+        <div class="frow"><span class="fname">كمية التحرك</span><span class="fmath">p = m v</span><span class="funit">kg&#183;m/s</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 
 <section class="sec">
   <div class="wrap">
@@ -452,7 +624,7 @@ def page_course(cid):
     n = sum(len(u['lessons']) for u in c['units'])
     body = f'''{nav()}
 <main>
-<section class="phead">
+<section class="phead">{MOTIFS_LITE}
   <span class="ghost">F = ma</span>
   <div class="wrap">
     <div class="crumbs"><a href="index.html">الرئيسية</a><span>/</span><span>{c['title']}</span></div>
@@ -478,7 +650,7 @@ def page_workshops():
     cards = ''.join(f'''<a class="wcard rv" href="lesson.html?id={y}"><span class="n">ورشة {i:02d}</span><h4>{t.split("· ")[1]}</h4><span class="d">{d(s)}</span></a>''' for i,(y,t,s) in enumerate(WORKSHOPS,1))
     body = f'''{nav()}
 <main>
-<section class="phead">
+<section class="phead">{MOTIFS_LITE}
   <span class="ghost">ΣF = 0</span>
   <div class="wrap">
     <div class="crumbs"><a href="index.html">الرئيسية</a><span>/</span><span>الورش</span></div>
@@ -510,7 +682,7 @@ def page_workshops():
 def page_lesson():
     body = f'''{nav()}
 <main>
-<section class="phead">
+<section class="phead">{MOTIFS_LITE}
   <span class="ghost">T = 2π√(L/g)</span>
   <div class="wrap">
     <div class="crumbs" id="crumbs"><a href="index.html">الرئيسية</a></div>
@@ -549,7 +721,7 @@ QUESTIONS = [
  ("سيارة بتبدأ من السكون وبتتحرك بعجلة ثابتة 2 م/ث² لمدة 5 ثواني. سرعتها النهائية كام؟",
   ["10 م/ث","5 م/ث","7 م/ث","2.5 م/ث"], 0,
   "v = u + at = 0 + 2×5 = 10 م/ث. العجلة × الزمن بس، لأن السرعة الابتدائية صفر."),
- ("جسم بيتقذف أفقيًا من ارتفاع 45 متر (g = 10 م/ث²). الزمن اللي بياخده لحد ما يوصل الأرض؟",
+ ("جسم بيتقذف أفقيًا من ارتفاع 45 متر، وعجلة الجذب 10 م/ث². الزمن اللي بياخده لحد ما يوصل الأرض؟",
   ["3 ثواني","4.5 ثانية","2 ثانية","9 ثواني"], 0,
   "الزمن بيعتمد على الارتفاع بس: h = ½gt² ⟹ 45 = 5t² ⟹ t² = 9 ⟹ t = 3 ث. السرعة الأفقية مش بتأثر في زمن السقوط."),
  ("جسم كتلته 2 كجم بيتحرك بسرعة 3 م/ث. كمية تحركه كام؟",
@@ -577,7 +749,7 @@ def page_exam():
 </div>''')
     body = f'''{nav()}
 <main>
-<section class="phead">
+<section class="phead">{MOTIFS_LITE}
   <span class="ghost">v = u + at</span>
   <div class="wrap">
     <div class="crumbs"><a href="index.html">الرئيسية</a><span>/</span><span>امتحان تجريبي</span></div>
@@ -608,7 +780,7 @@ def page_exam():
 def page_plans():
     body = f'''{nav()}
 <main>
-<section class="phead">
+<section class="phead">{MOTIFS_LITE}
   <span class="ghost">P = VI</span>
   <div class="wrap">
     <div class="crumbs"><a href="index.html">الرئيسية</a><span>/</span><span>الباقات</span></div>
@@ -656,7 +828,7 @@ def page_login():
 def page_dashboard():
     body = f'''{nav()}
 <main>
-<section class="phead">
+<section class="phead">{MOTIFS_LITE}
   <div class="wrap">
     <div class="crumbs"><a href="index.html">الرئيسية</a><span>/</span><span>لوحة الطالب</span></div>
     <h1>لوحة الطالب</h1>
@@ -700,7 +872,7 @@ def page_dashboard():
 def page_teacher():
     body = f'''{nav()}
 <main>
-<section class="phead">
+<section class="phead">{MOTIFS_LITE}
   <div class="wrap">
     <div class="crumbs"><a href="index.html">الرئيسية</a><span>/</span><span>لوحة المدرس</span></div>
     <h1>لوحة المدرس</h1>

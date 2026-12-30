@@ -104,6 +104,82 @@
     }, 1000);
   }
 
+
+  // ---------- hero: live projectile (x, y, v, g, readouts) ----------
+  (function () {
+    var ball = document.getElementById('pjBall');
+    if (!ball) return;
+    var U = 20, TH = 60 * Math.PI / 180, G = 9.8;
+    var VX = U * Math.cos(TH), VY = U * Math.sin(TH);
+    var TF = 2 * VY / G;                       // 3.53 s
+    var X0 = 60, Y0 = 300, SC = 12, VS = 3.0;  // 12 px per metre, 3 px per m/s
+    function px(x) { return X0 + x * SC; }
+    function py(y) { return Y0 - y * SC; }
+    var trail = document.getElementById('pjTrail');
+    var vln = document.getElementById('pjV'), gln = document.getElementById('pjG');
+    var vlab = document.getElementById('pjVlab'), glab = document.getElementById('pjGlab');
+    var rT = document.getElementById('pjT'), rX = document.getElementById('pjX'),
+        rY = document.getElementById('pjY'), rV = document.getElementById('pjVr'), rA = document.getElementById('pjA');
+    function set(t) {
+      var x = VX * t, y = VY * t - 0.5 * G * t * t, vy = VY - G * t;
+      var sp = Math.sqrt(VX * VX + vy * vy);
+      ball.setAttribute('cx', px(x).toFixed(1));
+      ball.setAttribute('cy', py(y).toFixed(1));
+      var pts = [], n = 54;
+      for (var i = 0; i <= n; i++) {
+        var tt = t * i / n;
+        pts.push(px(VX * tt).toFixed(1) + ',' + py(VY * tt - 0.5 * G * tt * tt).toFixed(1));
+      }
+      trail.setAttribute('points', pts.join(' '));
+      var x1 = px(x), y1 = py(y), x2 = x1 + VX * VS, y2 = y1 - vy * VS;
+      vln.setAttribute('x1', x1.toFixed(1)); vln.setAttribute('y1', y1.toFixed(1));
+      vln.setAttribute('x2', x2.toFixed(1)); vln.setAttribute('y2', y2.toFixed(1));
+      vlab.setAttribute('x', (x2 + 4).toFixed(1)); vlab.setAttribute('y', (y2 - 2).toFixed(1));
+      var gx = x1, gy = y1 + G * VS;
+      gln.setAttribute('x1', x1.toFixed(1)); gln.setAttribute('y1', y1.toFixed(1));
+      gln.setAttribute('x2', gx.toFixed(1)); gln.setAttribute('y2', gy.toFixed(1));
+      glab.setAttribute('x', (gx + 6).toFixed(1)); glab.setAttribute('y', (gy + 4).toFixed(1));
+      rT.textContent = t.toFixed(2); rX.textContent = x.toFixed(1);
+      rY.textContent = y.toFixed(1); rV.textContent = sp.toFixed(1);
+      rA.textContent = (Math.atan2(vy, VX) * 180 / Math.PI).toFixed(0);
+    }
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) { set(TF * 0.5); return; }
+    var t0 = null, DUR = 4200, HOLD = 1400;
+    function loop(ts) {
+      if (t0 === null) t0 = ts;
+      var el = ts - t0, t;
+      if (el < DUR) { t = TF * el / DUR; }
+      else if (el < DUR + HOLD) { t = TF; }
+      else { t0 = ts; t = 0; }
+      set(t);
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  })();
+
+  // ---------- bench: circuit with a switch that really opens ----------
+  (function () {
+    var btn = document.getElementById('switchBtn');
+    if (!btn) return;
+    var closed = true, V = 12, R = 4;
+    var lever = document.getElementById('swLever'), flow = document.getElementById('circFlow'),
+        needle = document.getElementById('meterNeedle'), read = document.getElementById('circRead');
+    function paint() {
+      var I = closed ? V / R : 0;
+      lever.setAttribute('x2', closed ? 210 : 206);
+      lever.setAttribute('y2', closed ? 58 : 30);
+      flow.style.opacity = closed ? 1 : 0;
+      needle.setAttribute('transform', 'rotate(' + (-50 + Math.min(I, 6) / 6 * 100) + ' 442 132)');
+      read.innerHTML = closed
+        ? 'I = V / R = 12 V &divide; 4 &Omega; = 3.0 A'
+        : 'I = 0.0 A &mdash; الدائرة مفتوحة، مفيش تيار';
+      btn.textContent = closed ? 'افتح المفتاح' : 'اقفل المفتاح';
+    }
+    btn.addEventListener('click', function () { closed = !closed; paint(); });
+    paint();
+  })();
+
   var mk=document.getElementById('mkexam');
   if(mk){
     mk.addEventListener('click',function(){
