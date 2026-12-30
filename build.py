@@ -122,7 +122,7 @@ def head(title, desc, extra=''):
 <link rel="icon" href="assets/img/photo-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="assets/img/photo-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/photo-180.png">
-<link rel="stylesheet" href="assets/css/style.css?v=7">
+<link rel="stylesheet" href="assets/css/style.css?v=8">
 {extra}</head>
 <body>
 <div class="ribbon" aria-hidden="true"></div>

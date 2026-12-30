@@ -80,7 +80,7 @@ p{margin:0}
 }
 .nav-in{display:flex;align-items:center;gap:1.5rem;height:70px}
 .brand{display:flex;align-items:center;gap:.7rem;color:var(--ink)}
-.brand-mark{width:38px;height:38px;flex:0 0 38px;border-radius:50%;object-fit:cover;border:1.5px solid rgba(90,199,189,.6);background:var(--paper-2)}
+.brand-mark{width:38px;height:38px;flex:0 0 38px;border-radius:50%;object-fit:cover;border:0;background:transparent}
 .brand-txt{display:flex;flex-direction:column;line-height:1.1}
 .brand-txt b{font-size:1rem;font-weight:700}
 .brand-txt i{font-style:normal;font-family:var(--mono);font-size:.66rem;letter-spacing:.18em;color:var(--teal-2);text-transform:uppercase}
@@ -454,7 +454,7 @@ table.tbl td{padding:.6rem .4rem;border-bottom:1px solid var(--rule);color:var(-
 .ft-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,88px)}
 @media(max-width:820px){.ft-in{grid-template-columns:1fr;gap:26px}}
 .ft-id{display:flex;align-items:center;gap:12px}
-.ft-id .ft-face{width:38px;height:38px;border-radius:50%;object-fit:cover;border:1px solid rgba(90,199,189,.5);flex:none}
+.ft-id .ft-face{width:38px;height:38px;border-radius:50%;object-fit:cover;border:0;flex:none}
 .ft-id b{font-size:16.5px;font-weight:600;color:var(--chalk);letter-spacing:0}
 .ft-tag{margin-top:10px;font-size:13px;color:#8FA0AD}
 .ft-credit{margin-top:13px}
@@ -569,7 +569,7 @@ svg.circuit{display:block;width:100%;height:auto;direction:ltr}
 
 /* stage head avatar */
 .stage-head .who{display:inline-flex;align-items:center;gap:.45rem;text-transform:none;letter-spacing:0}
-.stage-head .who img{width:26px;height:26px;border-radius:50%;object-fit:cover;border:1px solid rgba(211,232,226,.35)}
+.stage-head .who img{width:26px;height:26px;border-radius:50%;object-fit:cover;border:0}
 .stage-head .who b{font-family:var(--sans);font-size:.74rem;font-weight:500;color:#C9D3DB;letter-spacing:0}
 
 /* motifs: quieter, and a lighter set behind the hero copy */
